@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UQ AQUA</title>
+    <link rel="icon" href="GW.jpg" />
+    <meta
+      name="description"
+      content="Educational game to teach groundwater conservation. Answer questions to increase water-level and score points."
+    />
+    <style>
+      /* ==========================
+       UG AQUA - Professional CSS
+       Single-file version: structured, responsive, accessible
+       ========================== */
+
+      :root {
+        --bg-1: #e6f7ff;
+        --bg-2: #f8fff5;
+        --card: #ffffff;
+        --accent: #0ea5a3;
+        --accent-2: #06b6d4;
+        --muted: #6b7280;
+        --danger: #ef4444;
+        --success: #10b981;
+        --glass: rgba(255, 255, 255, 0.7);
+        --shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+        --radius: 14px;
+        --max-width: 1080px;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+
+      header.app-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        height: 56px;
+        width: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 20px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      .header-meta {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Card used for screens */
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      /* Screen system */
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      /* Login & forms */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .input,
+      .select,
+      .textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #e6eef3;
+        font-size: 14px;
+        background: white;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        color: #0f172a;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        border: 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid rgba(14, 165, 163, 0.12);
+        font-weight: 700;
+      }
+      .btn.warn {
+        background: var(--danger);
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Menu grid */
+      .menu-grid {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .menu-item {
+        flex: 1 1 170px;
+        text-align: left;
+        padding: 16px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fff, #f7fffe);
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(12, 74, 80, 0.03);
+      }
+      .menu-item h3 {
+        margin: 0 0 6px 0;
+      }
+
+      /* Levels */
+      .levels {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .level-card {
+        flex: 0 0 220px;
+        padding: 16px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #fff, #f7fffe);
+      }
+
+      /* Game area */
+      .play-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 16px;
+        align-items: start;
+      }
+      .q-image {
+        border-radius: 10px;
+        overflow: hidden;
+        height: 260px;
+        background: #f3faf8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .q-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .option {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #e6eef3;
+        background: white;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.08s ease, box-shadow 0.08s;
+      }
+      .option:hover {
+        transform: translateY(-3px);
+      }
+      .option.correct {
+        border-color: var(--success);
+        background: rgba(16, 185, 129, 0.06);
+      }
+      .option.wrong {
+        border-color: var(--danger);
+        background: rgba(239, 68, 68, 0.04);
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+      }
+
+      /* Player sidebar */
+      .player-card .avatar {
+        height: 64px;
+        width: 64px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: white;
+        margin-right: 10px;
+      }
+
+      /* Water progress */
+      .water-wrap {
+        margin-top: 12px;
+      }
+      .water-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .progress {
+        width: 100%;
+        height: 14px;
+        background: #eef6f3;
+        border-radius: 999px;
+        margin-top: 6px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        width: 50%;
+        transition: width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+
+      /* Emoji flash */
+      .emoji-flash {
+        position: fixed;
+        left: 50%;
+        top: 22%;
+        transform: translate(-50%, -50%);
+        font-size: 72px;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s, transform 0.25s;
+        text-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      }
+      .emoji-flash.show {
+        opacity: 1;
+        transform: translate(-50%, -62%);
+      }
+
+      /* Leaderboard table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: left;
+      }
+      th {
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .play-grid {
+          grid-template-columns: 1fr;
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .menu-item {
+          flex: 1 1 48%;
+        }
+      }
+      @media (max-width: 560px) {
+        .menu-item {
+          flex: 1 1 100%;
+        }
+        body {
+          padding: 14px;
+        }
+      }
+
+      /* micro animation for success */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        60% {
+          transform: scale(1.08);
+          opacity: 0.95;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .pulse {
+        animation: pulse 0.45s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" role="application" aria-labelledby="app-title">
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">UG</div>
+          <div>
+            <h1 id="app-title">UG AQUA</h1>
+            <div class="header-meta">
+              Play to learn — correct answers raise the water level
+            </div>
+          </div>
+        </div>
+        <div class="small">
+          Player: <strong id="header-username">Guest</strong>
+        </div>
+      </header>
+
+      <!-- LOGIN SCREEN -->
+      <main id="screen-login" class="screen active card" aria-live="polite">
+        <div class="grid-2">
+          <section>
+            <h2>Sign in / Choose Player</h2>
+            <p class="small">
+              Enter a name and choose an avatar color. Scores are saved locally.
+              Optionally enable cloud save in Settings.
+            </p>
+
+            <label for="login-username">Player name</label>
+            <input
+              id="login-username"
+              class="input"
+              type="text"
+              inputmode="text"
+              placeholder="e.g. Priya"
+              aria-label="Player name"
+            />
+
+            <label>Avatar color</label>
+            <div
+              id="avatar-picker"
+              style="display: flex; gap: 8px; margin-top: 8px"
+              aria-hidden="false"
+            ></div>
+
+            <label style="margin-top: 10px"
+              ><input id="cloud-toggle" type="checkbox" /> Use Cloud Save
+              (simulated)</label
+            >
+
+            <div style="margin-top: 14px">
+              <button id="login-btn" class="btn" aria-label="Start game">
+                Start
+              </button>
+              <button
+                id="guest-btn"
+                class="btn ghost"
+                aria-label="Play as Guest"
+                style="margin-left: 8px"
+              >
+                Play as Guest
+              </button>
+            </div>
+
+            <p class="small" style="margin-top: 10px">
+              Tip: Export your data from the Leaderboard screen.
+            </p>
+          </section>
+
+          <aside>
+            <h3>Players on this device</h3>
+            <div id="player-list" class="small" style="margin-top: 8px">
+              No saved players yet
+            </div>
+
+            <hr style="margin: 12px 0" />
+            <h3>Gameplay summary</h3>
+            <ul class="small" style="margin: 6px 0 0 18px">
+              <li>Correct answer → +10 points, water level +10%</li>
+              <li>Wrong answer → −5 points, water level −5%</li>
+              <li>
+                Finish a level → recorded on leaderboard with time & level
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </main>
+
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen card" aria-hidden="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div style="display: flex; gap: 12px; align-items: center">
+            <div
+              id="home-avatar"
+              class="logo"
+              style="
+                width: 56px;
+                height: 56px;
+                border-radius: 12px;
+                background: var(--accent);
+              "
+            >
+              G
+            </div>
+            <div>
+              <div id="home-username" style="font-weight: 800">Guest</div>
+              <div class="small">
+                Points: <span id="home-points">0</span> · Water:
+                <span id="home-water">50%</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <button id="btn-settings" class="btn ghost" aria-label="Settings">
+              Settings
+            </button>
+            <button
+              id="btn-edit"
+              class="btn ghost"
+              aria-label="Edit Profile"
+              style="margin-left: 8px"
+            >
+              Edit
+            </button>
+          </div>
+        </div>
+
+        <hr style="margin: 12px 0" />
+
+        <div class="menu-grid" role="navigation" aria-label="Main menu">
+          <div
+            class="menu-item"
+            id="menu-start"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+          >
+            <h3>Start Game</h3>
+            <p class="small">Play levels and raise water-level</p>
+          </div>
+          <div
+            class="menu-item"
+            id="menu-leaderboard"
+            role="button"
+            tabindex="0"
+          >
+            <h3>Leaderboard</h3>
+            <p class="small">Top players & export</p>
+          </div>
+          <div class="menu-item" id="menu-profile" role="button" tabindex="0">
+            <h3>Edit Profile</h3>
+            <p class="small">Change name & avatar</p>
+          </div>
+          <div class="menu-item" id="menu-export" role="button" tabindex="0">
+            <h3>Export Data</h3>
+            <p class="small">Download local JSON</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL SELECT -->
+      <section id="screen-levels" class="screen card" aria-hidden="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2>Choose Level</h2>
+          <div><button id="levels-back" class="btn ghost">Back</button></div>
+        </div>
+        <p class="small">
+          Each level contains 5 questions. Level difficulty increases.
+        </p>
+        <div id="levels-wrap" class="levels" aria-live="polite"></div>
+      </section>
+
+      <!-- GAME PLAY -->
+      <section id="screen-game" class="screen card" aria-hidden="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2 id="game-title">Level 1</h2>
+          <div>
+            <button id="game-home" class="btn ghost">Home</button>
+            <button id="game-back" class="btn ghost">Back</button>
+          </div>
+        </div>
+
+        <div class="play-grid" style="margin-top: 12px">
+          <div>
+            <article class="card" aria-labelledby="q-text">
+              <div class="q-image" id="q-image" aria-hidden="false">
+                <img
+                  id="q-img"
+                  src="https://picsum.photos/seed/ground1/900/540"
+                  alt="example question image"
+                />
+              </div>
+
+              <h3 id="q-text" style="margin: 12px 0 0 0">
+                Question will appear here
+              </h3>
+
+              <div
+                id="q-options"
+                class="options"
+                role="listbox"
+                aria-label="Question options"
+              ></div>
+
+              <div class="meta-row">
+                <div class="small">
+                  Question <span id="q-index">1</span> /
+                  <span id="q-total">5</span>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <button
+                    id="skip-btn"
+                    class="btn ghost"
+                    title="Skip question (penalty)"
+                  >
+                    Skip
+                  </button>
+                  <button id="next-btn" class="btn" disabled>Next</button>
+                </div>
+              </div>
+            </article>
+
+            <div class="water-wrap">
+              <div class="water-label">
+                <div class="small">Current Water Level</div>
+                <div id="water-percent" class="small">50%</div>
+              </div>
+              <div class="progress" aria-hidden="false">
+                <div
+                  id="progress-bar"
+                  class="progress-bar"
+                  style="width: 50%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="player-card card">
+              <div style="display: flex; align-items: center">
+                <div
+                  id="side-avatar"
+                  class="avatar"
+                  style="background: var(--accent)"
+                >
+                  G
+                </div>
+                <div>
+                  <div id="side-username" style="font-weight: 800">Guest</div>
+                  <div class="small">
+                    Points: <span id="side-points">0</span>
+                  </div>
+                  <div class="small">
+                    Water: <span id="side-water">50%</span>
+                  </div>
+                </div>
+              </div>
+              <hr style="margin: 10px 0" />
+              <div class="small">
+                Correct = <strong>+10</strong> pts and +10% water. Wrong =
+                <strong>−5</strong> pts and −5% water.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="screen-leaderboard" class="screen card" aria-hidden="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2>Leaderboard</h2>
+          <div><button id="leader-back" class="btn ghost">Back</button></div>
+        </div>
+
+        <div>
+          <table aria-label="Leaderboard table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Points</th>
+                <th>Water Level</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="leader-body"></tbody>
+          </table>
+
+          <div style="margin-top: 12px; display: flex; gap: 8px">
+            <button id="clear-leader" class="btn ghost">
+              Clear Leaderboard
+            </button>
+            <button id="export-json" class="btn">Export JSON</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="screen-settings" class="screen card" aria-hidden="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2>Settings & Profile</h2>
+          <div><button id="settings-back" class="btn ghost">Back</button></div>
+        </div>
+
+        <div style="margin-top: 12px">
+          <label for="set-name">Player name</label>
+          <input id="set-name" class="input" />
+
+          <label>Avatar color</label>
+          <div
+            id="settings-avatar"
+            style="display: flex; gap: 8px; margin-top: 8px"
+          ></div>
+
+          <label for="cloud-endpoint">Cloud endpoint (optional)</label>
+          <input
+            id="cloud-endpoint"
+            class="input"
+            placeholder="https://example.com/api/save"
+          />
+
+          <div style="margin-top: 12px">
+            <button id="save-profile" class="btn">Save</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating emoji feedback -->
+    <div id="emoji" class="emoji-flash" aria-hidden="true">😀</div>
+
+    <script>
+      /* ==========================
+         UG AQUA - Game JS
+         Well-structured, namespaced, commented
+         ========================== */
+
+      (function appScope(){
+        'use strict';
+
+        /* -------------------------
+           Constants & Data (questions)
+           In a real app you might fetch these from a server or CMS.
+           ------------------------- */
+        const LEVELS = [
+          { id: 1, title: 'Level 1 • HOUSE HOLD ACTIVITY', questions: [
+            { id:1, text:'What is the simple and effective way for households to help recharge of water?', img:'https://picsum.photos/seed/drip1/900/540', options:['(A) Increasing groundwater extraction','(B) Building rainwater harvesting systems','(C) Cementing all open spaces','(D) Planting non native species'], answer: 1 },
+            { id:2, text:'What percentage of groundwater in India is used for irrigation?', img:'https://picsum.photos/seed/contam2/900/540', options:['(A) 50%','(B) 90%','(C) 100%','(D) 60%'], answer:3 },
+            { id:3, text:'Which gardening practice prevents water runoff and helps recharge groundwater?', img:'https://picsum.photos/seed/crop3/900/540', options:['(A) Levelling the soil fla','(B)  Creating small pits or contour trenches around plants','(C) Using only cemented floors in gardens','(D) Over-watering'], answer:1 },
+            { id:4, text:'Which cooking method generally uses the least amount of water and helps conserve groundwater?', img:'https://picsum.photos/seed/house4/900/540', options:['(A) Boiling vegetables in a large pot','(B)  Steaming vegetables in a basket','(C) Deep-frying vegetables',' (D) Cooking vegetables in a microwave'], answer:1 },
+            { id:5, text:'Which type of washing machine feature helps conserve water?', img:'https://picsum.photos/seed/recharge5/900/540', options:['(A) Front-loading machines with adjustable water levels','(B) Top-loading machines with fixed water levels','(C) Machines that always fill with maximum water','(D) Using multiple rinse cycles'], answer:0 }
+          ]},
+          { id: 2, title: 'Level 2 • AGRICULTURE', questions: [
+            { id:1, text:' What percentage of water savings can drip irrigation achieve compared to traditional methods?', img:'https://picsum.photos/seed/aquifer1/900/540', options:['(A) 30-50% ','(B) 10-20%','(C) 70% or more','(D) 90-100%'], answer:2 },
+            { id:2, text:'Sprinkler irrigation works on the principle of', img:'https://picsum.photos/seed/pave2/900/540', options:['(A) Flooding the entire field','(B) Spraying water like natural rainfall','(C)  Supplying water at the root zone directly','(D) Underground water movement'], answer:1 },
+            { id:3, text:'What is the main objective of rainwater harvesting in agriculture?', img:'https://picsum.photos/seed/farm3/900/540', options:['(A) To increase surface runoff','(B) To collect and store rainwater for irrigation and groundwater recharge','(C) To increase water evaporation','(D) To prevent water usage'], answer:1},
+            { id:4, text:'Which type of water can be recycled and used for agriculture?', img:'https://picsum.photos/seed/recharge4/900/540', options:['(A) Greywater (from households)','(B) Saline water (without treatment)','(C) Ocean water (without desalination)','(D) None of the above'], answer:0 },
+            { id:5, text:' Which of the following crops requires the least amount of water and is suitable for water-scarce regions?', img:'https://picsum.photos/seed/urban5/900/540', options:['(A) Rice','(B)  Millets (such as pearl millet and finger millet)','(C)  Sugarcane','(D) Cotton'], answer:1 }
+          ]},
+          { id: 3, title: 'Level 3 • INDUSTRIES', questions: [
+            { id:1, text:'What is a common method to reduce water usage in industrial cooling systems?', img:'https://picsum.photos/seed/pump1/900/540', options:['(A) Using once-through cooling','(B) Recycling water in cooling towers','(C) Discharging water immediately after use','(D) Avoiding water treatment'], answer:1 },
+            { id:2, text:'.A medium-sized textile factory consumes approximately how much water per day?', img:'https://picsum.photos/seed/indicator2/900/540', options:['(A) 10,000–20,000 liters','(B) 50,000–1,00,000 liters','(C)  2–3 lakh liters','(D) 5–10 lakh liters'], answer:2 },
+            { id:3, text:'Which water treatment method makes boiler feed water reusable, reducing groundwater use?', img:'https://picsum.photos/seed/treat3/900/540', options:['(A) Reverse Osmosis (RO)','(B) Chlorination only','(C) Open discharge','(D)  Boiling untreated groundwater'], answer:0 },
+            { id:4, text:'Closed-loop heating systems in industries are used because they:', img:'https://picsum.photos/seed/community4/900/540', options:['(A) Use fresh water every time','(B) Recycle the same water, reducing wastage','(C) Discharge hot water directly into drains','(D) Require no maintenance'], answer:1 },
+            { id:5, text:'In chemical industries, why should treated water be used instead of fresh groundwater for dilution?', img:'https://picsum.photos/seed/long5/900/540', options:['(A) To waste more water','(B)  To conserve groundwater reserves and prevent pollution','(C) To reduce product quality','(D) To make chemicals hazardous'], answer:1 }
+          ]}
+        ];
+
+        /* -------------------------
+           Keys & initial state
+           ------------------------- */
+        const STORAGE = {
+          leaderboard: 'gwc_leaderboard_v1',
+          players: 'gwc_players_v1'
+        };
+
+        const appState = {
+          user: { name: 'Guest', color:'#0ea5a3' },
+          useCloud: false,
+          cloudEndpoint: '',
+          // game-specific
+          currentLevel: null,
+          qIndex: 0,
+          points: 0,
+          waterLevel: 50,
+          answered: false
+        };
+
+        /* -------------------------
+           DOM references
+           ------------------------- */
+        const $ = id => document.getElementById(id);
+        const screens = {
+          login: $('screen-login'),
+          home: $('screen-home'),
+          levels: $('screen-levels'),
+          game: $('screen-game'),
+          leaderboard: $('screen-leaderboard'),
+          settings: $('screen-settings')
+        };
+
+        const headerUsername = $('header-username');
+        const loginInput = $('login-username');
+        const loginBtn = $('login-btn');
+        const guestBtn = $('guest-btn');
+        const avatarPicker = $('avatar-picker');
+
+        const levelsWrap = $('levels-wrap');
+        const qImage = $('q-img');
+        const qText = $('q-text');
+        const qOptions = $('q-options');
+        const qIndexEl = $('q-index');
+        const qTotalEl = $('q-total');
+        const nextBtn = $('next-btn');
+        const skipBtn = $('skip-btn');
+
+        const sidePoints = $('side-points');
+        const sideWater = $('side-water');
+        const sideUsername = $('side-username');
+        const sideAvatar = $('side-avatar');
+        const homePoints = $('home-points');
+        const homeWater = $('home-water');
+        const homeAvatar = $('home-avatar');
+        const homeUsername = $('home-username');
+        const progressBar = $('progress-bar');
+        const waterPercent = $('water-percent');
+
+        const emojiEl = $('emoji');
+
+        /* -------------------------
+           Utility: localStorage helpers
+           ------------------------- */
+        function read(key){ try { return JSON.parse(localStorage.getItem(key)); } catch(e){ return null; } }
+        function write(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+        function loadPlayers(){ return read(STORAGE.players) || []; }
+        function savePlayers(list){ write(STORAGE.players, list); }
+
+        function loadLeaderboard(){ return read(STORAGE.leaderboard) || []; }
+        function saveLeaderboard(list){ write(STORAGE.leaderboard, list); }
+
+        /* -------------------------
+           Avatar colors
+           ------------------------- */
+        const AVATAR_COLORS = ['#0ea5a3','#ef4444','#f59e0b','#6366f1','#06b6d4','#a78bfa','#10b981'];
+
+        function renderAvatarPicker(container){
+          container.innerHTML = '';
+          AVATAR_COLORS.forEach(c=>{
+            const btn = document.createElement('button');
+            btn.className = 'photo-badge';
+            btn.style.background = c;
+            btn.type = 'button';
+            btn.title = 'Select color';
+            btn.style.cursor = 'pointer';
+            btn.textContent = 'A';
+            btn.addEventListener('click', ()=>{
+              appState.user.color = c;
+              syncProfileToSettings();
+              updateHeader();
+            });
+            container.appendChild(btn);
+          });
+        }
+
+        /* -------------------------
+           UI helpers: screen navigation
+           ------------------------- */
+        function show(screenName){
+          Object.values(screens).forEach(s => { s.classList.remove('active'); s.setAttribute('aria-hidden','true'); });
+          const s = screens[screenName];
+          if(!s) return;
+          s.classList.add('active');
+          s.setAttribute('aria-hidden','false');
+          window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        /* -------------------------
+           Update header / side UI
+           ------------------------- */
+        function updateHeader(){
+          headerUsername.textContent = appState.user.name || 'Guest';
+          homeUsername.textContent = appState.user.name || 'Guest';
+          homeAvatar.style.background = appState.user.color;
+          homeAvatar.textContent = (appState.user.name||'G')[0]?.toUpperCase() || 'G';
+
+          homePoints.textContent = appState.points || 0;
+          homeWater.textContent = (appState.waterLevel || 0) + '%';
+        }
+
+        function updateSide(){
+          sideUsername.textContent = appState.user.name || 'Guest';
+          sideAvatar.style.background = appState.user.color;
+          sideAvatar.textContent = (appState.user.name||'G')[0]?.toUpperCase() || 'G';
+          sidePoints.textContent = appState.points || 0;
+          sideWater.textContent = (appState.waterLevel || 0) + '%';
+          homePoints.textContent = appState.points || 0;
+          homeWater.textContent = (appState.waterLevel || 0) + '%';
+          progressBar.style.width = (appState.waterLevel || 0) + '%';
+          waterPercent.textContent = (appState.waterLevel || 0) + '%';
+        }
+
+        /* -------------------------
+           Player management
+           ------------------------- */
+        function savePlayerSnapshot(){
+          const players = loadPlayers();
+          const existing = players.find(p=>p.name === appState.user.name);
+          const snapshot = { name: appState.user.name, color: appState.user.color, points: appState.points, waterLevel: appState.waterLevel, lastUpdated: new Date().toISOString() };
+          if(existing){
+            Object.assign(existing, snapshot);
+          } else {
+            players.push(snapshot);
+          }
+          savePlayers(players);
+          renderPlayerList();
+        }
+
+        function renderPlayerList(){
+          const wrap = $('player-list');
+          const players = loadPlayers();
+          wrap.innerHTML = '';
+          if(!players.length){
+            wrap.textContent = 'No saved players yet';
+            return;
+          }
+          players.forEach(p=>{
+            const node = document.createElement('div');
+            node.className = 'card';
+            node.style.padding = '8px';
+            node.style.marginTop = '8px';
+            node.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div class='photo-badge' style='background:${p.color}'>${(p.name||'G')[0].toUpperCase()}</div>
+                  <div><strong>${p.name}</strong><div class="small">Points: ${p.points||0} • WL: ${p.waterLevel||50}%</div></div>
+                </div>
+                <div>
+                  <button class="btn ghost" data-name="${p.name}">Load</button>
+                </div>
+              </div>
+            `;
+            wrap.appendChild(node);
+            const btn = node.querySelector('button');
+            btn.addEventListener('click', ()=> loadPlayer(p.name));
+          });
+        }
+
+        function loadPlayer(name){
+          const players = loadPlayers();
+          const p = players.find(x=>x.name === name);
+          if(!p) return;
+          appState.user.name = p.name;
+          appState.user.color = p.color || AVATAR_COLORS[0];
+          appState.points = p.points || 0;
+          appState.waterLevel = p.waterLevel || 50;
+          updateHeader(); updateSide();
+          show('home');
+        }
+
+        /* -------------------------
+           Levels rendering & start
+           ------------------------- */
+        function renderLevels(){
+          levelsWrap.innerHTML = '';
+          LEVELS.forEach(l=>{
+            const el = document.createElement('div');
+            el.className = 'level-card card';
+            el.innerHTML = <h4 style="margin:0">${l.title}</h4><div class="small">${l.questions.length} questions</div><div style="margin-top:10px"><button class="btn" data-id="${l.id}">Play</button></div>;
+            levelsWrap.appendChild(el);
+            el.querySelector('button').addEventListener('click', ()=> startLevel(l.id));
+          });
+        }
+
+        function startLevel(id){
+          const lvl = LEVELS.find(x=>x.id === id);
+          if(!lvl) return alert('Level not found');
+          // deep copy so changes in state don't mutate original
+          appState.currentLevel = JSON.parse(JSON.stringify(lvl));
+          appState.qIndex = 0;
+          appState.answered = false;
+          // keep existing points/water (carryover)
+          updateSide();
+          renderQuestion();
+          $('game-title').textContent = lvl.title;
+          show('game');
+        }
+
+        /* -------------------------
+           Question rendering & selection
+           ------------------------- */
+        function renderQuestion(){
+          const lvl = appState.currentLevel;
+          if(!lvl) return;
+          const q = lvl.questions[appState.qIndex];
+          if(!q) return finishLevel();
+          // load image (add a small cache buster only if desired)
+          qImage.src = q.img;
+          qText.textContent = q.text;
+          qOptions.innerHTML = '';
+          q.options.forEach((opt, i) => {
+            const optNode = document.createElement('div');
+            optNode.className = 'option';
+            optNode.setAttribute('role','option');
+            optNode.setAttribute('tabindex','0');
+            optNode.dataset.idx = i;
+            optNode.textContent = opt;
+            optNode.addEventListener('click', ()=> selectOption(i));
+            optNode.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') selectOption(i); });
+            qOptions.appendChild(optNode);
+          });
+          qIndexEl.textContent = appState.qIndex + 1;
+          qTotalEl.textContent = lvl.questions.length;
+          nextBtn.disabled = true;
+          appState.answered = false;
+        }
+
+        function selectOption(i){
+          if(appState.answered) return;
+          appState.answered = true;
+          const q = appState.currentLevel.questions[appState.qIndex];
+          const optionEls = Array.from(qOptions.children);
+          optionEls.forEach(el=>{
+            const idx = Number(el.dataset.idx);
+            if(idx === q.answer) el.classList.add('correct');
+            if(idx === i && idx !== q.answer) el.classList.add('wrong');
+            el.style.pointerEvents = 'none';
+          });
+          if(i === q.answer){
+            applyScore(true);
+            flashEmoji('😀');
+            // micro pulse success
+            optionEls[q.answer].classList.add('pulse');
+          } else {
+            applyScore(false);
+            flashEmoji('😢');
+          }
+          nextBtn.disabled = false;
+        }
+
+        function applyScore(correct){
+          if(correct){
+            appState.points = (appState.points || 0) + 10;
+            appState.waterLevel = Math.min(100, (appState.waterLevel || 50) + 10);
+          } else {
+            appState.points = (appState.points || 0) - 5;
+            appState.waterLevel = Math.max(0, (appState.waterLevel || 50) - 5);
+          }
+          updateSide();
+        }
+
+        nextBtn.addEventListener('click', ()=>{
+          if(appState.qIndex < appState.currentLevel.questions.length - 1){
+            appState.qIndex++;
+            renderQuestion();
+          } else finishLevel();
+        });
+
+        skipBtn.addEventListener('click', ()=>{
+          appState.points = (appState.points || 0) - 5;
+          appState.waterLevel = Math.max(0, (appState.waterLevel || 50) - 5);
+          updateSide();
+          if(appState.qIndex < appState.currentLevel.questions.length - 1){
+            appState.qIndex++;
+            renderQuestion();
+          } else finishLevel();
+        });
+
+        /* -------------------------
+           Level finish: record leaderboard and optionally go to next level
+           ------------------------- */
+        function finishLevel(){
+          const currentId = appState.currentLevel.id;
+          const entry = {
+            player: appState.user.name,
+            points: appState.points,
+            waterLevel: appState.waterLevel,
+            date: new Date().toISOString(),
+            color: appState.user.color,
+            level: currentId
+          };
+
+          const lb = loadLeaderboard();
+          lb.push(entry);
+          // sort desc by points
+          lb.sort((a,b)=> b.points - a.points);
+          saveLeaderboard(lb);
+          // save player snapshot
+          savePlayerSnapshot();
+
+          // optional cloud save (best-effort)
+          if(appState.useCloud && appState.cloudEndpoint){
+            try {
+              // prefer beacon for fire-and-forget, fallback to fetch
+              if(navigator.sendBeacon){
+                const ok = navigator.sendBeacon(appState.cloudEndpoint, JSON.stringify(entry));
+                if(!ok) throw new Error('beacon failed');
+              } else {
+                fetch(appState.cloudEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(entry), keepalive:true }).catch(()=>{/noop/});
+              }
+            } catch(e){
+              // do not block UI on cloud errors; log for debug
+              console.warn('Cloud save failed', e);
+            }
+          }
+
+          // offer to go to next level if available
+          const nextLevel = LEVELS.find(l => l.id === currentId + 1);
+          if(nextLevel){
+            const cont = confirm(Level ${currentId} complete!\nPoints: ${appState.points}\nWater level: ${appState.waterLevel}%\n\nContinue to ${nextLevel.title}?);
+            if(cont){
+              // start next level, preserve points & water
+              appState.currentLevel = JSON.parse(JSON.stringify(nextLevel));
+              appState.qIndex = 0;
+              renderQuestion();
+              $('game-title').textContent = nextLevel.title;
+              updateSide();
+              show('game');
+              return;
+            }
+          }
+
+          alert(Level complete! Points: ${appState.points} • Water level: ${appState.waterLevel}%);
+          renderLeaderboard();
+          show('leaderboard');
+        }
+
+        /* -------------------------
+           Emoji flash
+           ------------------------- */
+        let emojiTimer = null;
+        function flashEmoji(emo){
+          emojiEl.textContent = emo;
+          emojiEl.classList.add('show');
+          emojiEl.setAttribute('aria-hidden', 'false');
+          window.clearTimeout(emojiTimer);
+          emojiTimer = window.setTimeout(()=>{
+            emojiEl.classList.remove('show');
+            emojiEl.setAttribute('aria-hidden', 'true');
+          }, 900);
+        }
+
+        /* -------------------------
+           Leaderboard rendering & actions
+           ------------------------- */
+        function renderLeaderboard(){
+          const body = $('leader-body');
+          const list = loadLeaderboard();
+          body.innerHTML = '';
+          if(!list.length){
+            const tr = document.createElement('tr');
+            tr.innerHTML = <td colspan="5" class="small">No entries yet</td>;
+            body.appendChild(tr);
+            return;
+          }
+          list.forEach((r, idx) => {
+            const tr = document.createElement('tr');
+            const date = new Date(r.date).toLocaleString();
+            tr.innerHTML = `
+              <td>${idx + 1}</td>
+              <td>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <div class="photo-badge" style="background:${r.color||'#0ea5a3'}">${(r.player||'G')[0].toUpperCase()}</div>
+                  <div><strong>${r.player}</strong><div class="small">Level ${r.level}</div></div>
+                </div>
+              </td>
+              <td>${r.points}</td>
+              <td>${r.waterLevel}%</td>
+              <td>${date}</td>`;
+            body.appendChild(tr);
+          });
+        }
+
+        $('clear-leader').addEventListener('click', ()=>{
+          if(confirm('Clear leaderboard? This cannot be undone locally.')){
+            saveLeaderboard([]);
+            renderLeaderboard();
+          }
+        });
+
+        $('export-json').addEventListener('click', ()=>{
+          const data = { players: loadPlayers(), leaderboard: loadLeaderboard() };
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'gwc-data.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        /* -------------------------
+           Settings & profile
+           ------------------------- */
+        function openSettings(){
+          $('set-name').value = appState.user.name || '';
+          $('cloud-endpoint').value = appState.cloudEndpoint || '';
+          renderSettingsAvatars();
+        }
+
+        function renderSettingsAvatars(){
+          const wrap = $('settings-avatar');
+          wrap.innerHTML = '';
+          AVATAR_COLORS.forEach(c=>{
+            const btn = document.createElement('button');
+            btn.className = 'photo-badge';
+            btn.style.background = c;
+            btn.type = 'button';
+            btn.title = 'Choose avatar color';
+            btn.innerText = 'A';
+            btn.addEventListener('click', ()=> {
+              appState.user.color = c;
+              updateHeader();
+              updateSide();
+              renderSettingsAvatars();
+            });
+            wrap.appendChild(btn);
+          });
+        }
+
+        $('save-profile').addEventListener('click', ()=>{
+          const name = $('set-name').value.trim();
+          if(name) appState.user.name = name;
+          appState.cloudEndpoint = $('cloud-endpoint').value.trim();
+          appState.useCloud = $('cloud-toggle').checked;
+          savePlayerSnapshot();
+          updateHeader();
+          updateSide();
+          alert('Profile saved.');
+          show('home');
+        });
+
+        /* -------------------------
+           Event wiring: UI navigation
+           ------------------------- */
+        document.getElementById('menu-start').addEventListener('click', ()=> { renderLevels(); show('levels'); });
+        document.getElementById('menu-leaderboard').addEventListener('click', ()=> { renderLeaderboard(); show('leaderboard'); });
+        document.getElementById('menu-profile').addEventListener('click', ()=>{ openSettings(); show('settings'); });
+        document.getElementById('menu-export').addEventListener('click', ()=> { $('export-json').click(); });
+
+        $('levels-back').addEventListener('click', ()=> show('home'));
+        $('leader-back').addEventListener('click', ()=> show('home'));
+        $('settings-back').addEventListener('click', ()=> show('home'));
+        $('game-home').addEventListener('click', ()=> show('home'));
+        $('game-back').addEventListener('click', ()=> show('levels'));
+
+        loginBtn.addEventListener('click', ()=>{
+          const name = loginInput.value.trim();
+          if(!name){ alert('Please enter a player name'); loginInput.focus(); return; }
+          appState.user.name = name;
+          // initial values for a new player (keep any carried points)
+          appState.points = appState.points || 0;
+          appState.waterLevel = appState.waterLevel || 50;
+          savePlayerSnapshot();
+          updateHeader(); updateSide();
+          show('home');
+        });
+
+        guestBtn.addEventListener('click', ()=>{
+          appState.user.name = 'Guest';
+          appState.user.color = AVATAR_COLORS[0];
+          appState.points = 0;
+          appState.waterLevel = 50;
+          updateHeader(); updateSide();
+          show('home');
+        });
+
+        // keyboard: allow Enter on menu items for accessibility
+        document.querySelectorAll('.menu-item').forEach(mi=>{
+          mi.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key ===' ') mi.click(); });
+        });
+
+        // render avatar pickers
+        renderAvatarPicker(avatarPicker);
+        renderSettingsAvatars();
+
+        // initial data load
+        (function init(){
+          renderPlayerList();
+          renderLevels();
+          renderLeaderboard();
+          updateHeader();
+          updateSide();
+
+          // if players exist, load the first as active default
+          const players = loadPlayers();
+          if(players && players.length){
+            const p = players[0];
+            appState.user.name = p.name; appState.user.color = p.color || AVATAR_COLORS[0];
+            appState.points = p.points || 0; appState.waterLevel = p.waterLevel || 50;
+            updateHeader(); updateSide();
+          }
+
+          // enter key login
+          loginInput.addEventListener('keyup', e => { if(e.key === 'Enter') loginBtn.click(); });
+        })();
+
+        /* Expose a small debug console if user wants (not used otherwise) */
+        window.GWC = {
+          state: appState,
+          LEVELS: LEVELS,
+          loadPlayers, loadLeaderboard, savePlayerSnapshot
+        };
+
+      })();
+    </script>
+  </body>
+</html>
